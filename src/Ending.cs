@@ -3,35 +3,45 @@
 /// </summary>
 public class Ending
 {
-    // Fields
-    private int exampleField;
+	
+public string Title { get; }
+public string Description { get; }
 
-    // Properties
-    public int ExampleProperty { get; set; }
+public float MinimumGPA { get; }
+public byte MinimumFocus { get; }
+public byte MinimumJobPerformance { get; }
+public byte MaximumDependence { get; }
 
-    // Constructor
-    public ClassName(int value)
-    {
-        exampleField = value;
-    }
+
+	// Constructor
+    public Ending(
+    string Title,
+    string Description,
+    float MinimumGPA,
+    byte MinimumFocus,
+    byte MinimumJobPerformance,
+    byte MaximumDependence
+)
+{
+    this.Title = Title;
+    this.Description = Description;
+    this.MinimumGPA = MinimumGPA;
+    this.MinimumFocus = MinimumFocus;
+    this.MinimumJobPerformance = MinimumJobPerformance;
+    this.MaximumDependence = MaximumDependence;
+}
 
     // Public methods
 
     /// <summary>
-    /// Description of what this method does.
+    /// Checks if the player is eligable for the ending.
     /// </summary>
-    /// <param name="value">Description of parameter.</param>
-    /// <returns>Description of returned value.</returns>
-    public int ExampleMethod(int value)
-    {
-        // Write method logic here.
-
-        return value;
-    }
-
-    // Private methods
-    private void ExampleHelper()
-    {
-        // Write helper logic here.
-    }
+    /// <param name="player">player.</param>
+    /// <returns>True or false depending on eligability..</returns>
+    public bool IsEligible(Player player)  {
+		if (player.GPA >= MinimumGPA && player.Focus >= MinimumFocus && player.JobPerformance >= MinimumJobPerformance && player.Dependence <= MaximumDependence)
+		return true;
+		else
+		return false;
+	}
 }

@@ -1,7 +1,20 @@
 /// <summary>
-/// TODO: Describe method.
+/// Stores the game's scenarios, special events, and endings.
 /// </summary>
-public static void ScenerioLibrary()
+public static class ScenarioLibrary
 {
-    // TODO: Implement method.
+    public static List<Scenario> GetMainScenarios()
+    {
+        return new List<Scenario>();
+    }
+
+    public static List<SpecialScenario> GetSpecialScenarios()
+    {
+        return new List<SpecialScenario>();
+    }
+
+    public static List<Ending> GetEndings()
+    {
+        return new List<Ending>();
+    }
 }
