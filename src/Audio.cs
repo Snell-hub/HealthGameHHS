@@ -8,7 +8,13 @@ using Raylib_cs;
 public static class Audio
 {
     private static Music music;
+    
     private static Sound click;
+    private static Sound voice;
+    private static bool voiceLoaded;
+    private const float VoiceVolume = 1.0f;
+    private const float DuckedVolume = 0.08f;
+
 
     private static bool initialized;
     private static volatile bool running;
@@ -93,13 +99,74 @@ public static class Audio
         }
     }
 
+    
+    public static void PlayVoice(string fileName)
+    {
+        if (!initialized) return;
+
+        lock (audioLock)
+        {
+            StopVoice();
+
+            Assembly assembly = typeof(Audio).Assembly;
+
+            bool exists = assembly.GetManifestResourceNames()
+                .Any(name => name.EndsWith(".voice." + fileName));
+
+            if (!exists) return;
+
+            voice = Raylib.LoadSound(ExtractAsset(fileName));
+
+            if (!Raylib.IsSoundValid(voice)) return;
+
+            voiceLoaded = true;
+
+            Raylib.SetSoundVolume(voice, VoiceVolume);
+            Raylib.SetMusicVolume(music, DuckedVolume);
+            Raylib.PlaySound(voice);
+        }
+    }
+
+    public static void StopVoice()
+    {
+        if (!initialized) return;
+
+        lock (audioLock)
+        {
+            if (voiceLoaded)
+            {
+                Raylib.StopSound(voice);
+                Raylib.UnloadSound(voice);
+                voiceLoaded = false;
+            }
+
+            Raylib.SetMusicVolume(music, MusicVolume);
+        }
+    }
+
+    public static bool IsVoicePlaying()
+    {
+        lock (audioLock)
+        {
+            return initialized && voiceLoaded
+                && Raylib.IsSoundPlaying(voice);
+        }
+    }
+
     private static void UpdateAudio()
     {
         while (running)
         {
             lock (audioLock)
             {
+                
                 Raylib.UpdateMusicStream(music);
+
+                if (voiceLoaded && !Raylib.IsSoundPlaying(voice))
+                {
+                    StopVoice();
+                }
+
             }
 
             Thread.Sleep(10);
@@ -134,6 +201,7 @@ public static class Audio
 
         running = false;
         audioThread?.Join();
+        StopVoice();
 
         Raylib.StopMusicStream(music);
         Raylib.UnloadMusicStream(music);

@@ -14,8 +14,10 @@ public class Game
     public Game()
     {
         UI.ShowTitle();
+        Audio.PlayVoice("intro.ogg");
 
         player = new Player(UI.GetName());
+        Audio.StopVoice();
 
         scenarios = ScenarioLibrary.GetMainScenarios();
         specialScenarios = ScenarioLibrary.GetSpecialScenarios();
@@ -40,35 +42,44 @@ public class Game
             {
                 case 1:
                     UI.ShowFact("TODO: Fact 1");
+                Audio.PlayVoice("fact1.ogg");
                     UI.WaitForContinue();
+        Audio.StopVoice();
                     break;
 
                 case 3:
                     if (Random.Shared.Next(2) == 0)
                     {
                         UI.ShowFact("TODO: Fact 2");
+                Audio.PlayVoice("fact2.ogg");
                     }
                     else
                     {
                         UI.ShowFact("TODO: Fact 4");
+                Audio.PlayVoice("fact4.ogg");
                     }
 
                     Console.WriteLine();
                     Console.WriteLine("Play again to potentially discover a different fact!");
                     UI.WaitForContinue();
+        Audio.StopVoice();
                     break;
 
                 case 5:
                     UI.ShowFact("TODO: Fact 3");
+                Audio.PlayVoice("fact3.ogg");
                     UI.WaitForContinue();
+        Audio.StopVoice();
                     break;
             }
         }
 
         DetermineEnding();
         UI.WaitForContinue();
+        Audio.StopVoice();
         UI.ShowCredits();
         UI.WaitForContinue();
+        Audio.StopVoice();
     }
 
     private void RunScenario(Scenario scenario)
@@ -103,6 +114,7 @@ public class Game
             UI.ShowOutcome(choice);
             UI.ShowStats(player);
             UI.WaitForContinue();
+        Audio.StopVoice();
 
             break;
         }
@@ -132,7 +144,12 @@ public class Game
         {
             if (ending.IsEligible(player))
             {
+                
                 UI.ShowEnding(ending);
+                Audio.PlayVoice(
+                    $"ending{endings.IndexOf(ending) + 1}.ogg"
+                );
+
                 return;
             }
         }
