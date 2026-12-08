@@ -59,3 +59,7 @@ nunit-*.xml
 # Geany
 *.geany
 .geany/
+
+# Accidental Geany configuration directories
+/src/51/
+/src/55/
