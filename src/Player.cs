@@ -1,25 +1,37 @@
-﻿public class Player
+/// <summary>
+/// Description of what this class does.
+/// </summary>
+public class Player
 {
-    // Fields (instance variables)
+    // Fields
+    private int exampleField;
 
+    // Properties
+    public int ExampleProperty { get; set; }
 
     // Constructor
-    public Player()
+    public ClassName(int value)
     {
-        // Initialize instance variables
+        exampleField = value;
     }
 
+    // Public methods
 
-    // Methods
-    public void MethodName()
-    { 
-        // Method body
+    /// <summary>
+    /// Description of what this method does.
+    /// </summary>
+    /// <param name="value">Description of parameter.</param>
+    /// <returns>Description of returned value.</returns>
+    public int ExampleMethod(int value)
+    {
+        // Write method logic here.
+
+        return value;
     }
 
-
-    // Getter methods
-
-
-    // Setter methods
-
+    // Private methods
+    private void ExampleHelper()
+    {
+        // Write helper logic here.
+    }
 }
