@@ -1,37 +1,18 @@
 /// <summary>
-/// Description of what this class does.
+///This class stores scenerio and choice information.
 /// </summary>
-public class Scenerio
+public class Scenario
 {
-    // Fields
-    private int exampleField;
-
-    // Properties
-    public int ExampleProperty { get; set; }
+    
+    public string Title { get; }
+    public string Description { get; }
+	public List<Choice> Choices { get; }
 
     // Constructor
-    public ClassName(int value)
-    {
-        exampleField = value;
-    }
-
-    // Public methods
-
-    /// <summary>
-    /// Description of what this method does.
-    /// </summary>
-    /// <param name="value">Description of parameter.</param>
-    /// <returns>Description of returned value.</returns>
-    public int ExampleMethod(int value)
-    {
-        // Write method logic here.
-
-        return value;
-    }
-
-    // Private methods
-    private void ExampleHelper()
-    {
-        // Write helper logic here.
+	public Scenario(string Title, string Description, List<Choice> Choices)    
+	{
+        this.Title = Title;
+        this.Description = Description; 
+        this.Choices = Choices;
     }
 }
