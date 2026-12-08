@@ -27,22 +27,50 @@ public class Game
     /// </summary>
     public void Start()
     {
+        int scenarioNumber = 0;
+
         foreach (Scenario scenario in scenarios)
         {
             RunScenario(scenario);
             CheckSpecialEvents();
+
+            scenarioNumber++;
+
+            switch (scenarioNumber)
+            {
+                case 1:
+                    UI.ShowFact("TODO: Fact 1");
+                    UI.WaitForContinue();
+                    break;
+
+                case 3:
+                    if (Random.Shared.Next(2) == 0)
+                    {
+                        UI.ShowFact("TODO: Fact 2");
+                    }
+                    else
+                    {
+                        UI.ShowFact("TODO: Fact 4");
+                    }
+
+                    Console.WriteLine();
+                    Console.WriteLine("Play again to potentially discover a different fact!");
+                    UI.WaitForContinue();
+                    break;
+
+                case 5:
+                    UI.ShowFact("TODO: Fact 3");
+                    UI.WaitForContinue();
+                    break;
+            }
         }
 
         DetermineEnding();
-
         UI.WaitForContinue();
         UI.ShowCredits();
         UI.WaitForContinue();
     }
 
-    /// <summary>
-    /// Runs an individual scenario and applies the selected choice.
-    /// </summary>
     private void RunScenario(Scenario scenario)
     {
         Console.Clear();
