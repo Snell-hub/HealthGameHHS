@@ -69,6 +69,7 @@ public class Game
                 continue;
             }
 
+            Audio.PlayClick();
             choice.Apply(player);
 
             UI.ShowOutcome(choice);

@@ -4,8 +4,19 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
-	<EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     <Nullable>enable</Nullable>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <ApplicationIcon>assets/icon.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="assets/click.ogg" />
+    <EmbeddedResource Include="assets/music.mp3" />
+    <EmbeddedResource Include="assets/LICENSES.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Raylib-cs" Version="8.1.0" />
+  </ItemGroup>
 
 </Project>

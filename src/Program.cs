@@ -1,11 +1,18 @@
-/// <summary>
-/// Initializes the game
-/// </summary>
 public class Program
 {
     public static void Main(string[] args)
     {
-        Game game = new Game();
-        game.Start();
+        try
+        {
+            Audio.Initialize();
+            Audio.PlayMusic();
+
+            Game game = new Game();
+            game.Start();
+        }
+        finally
+        {
+            Audio.Shutdown();
+        }
     }
 }

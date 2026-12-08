@@ -258,19 +258,28 @@ public static class UI
         Console.Clear();
 
         Divider();
-        WriteColored("CREDITS", ConsoleColor.Cyan);
+        WriteColored("HEALTH GAME HHS - CREDITS", ConsoleColor.Cyan);
         Divider();
 
         Console.WriteLine();
-        Console.WriteLine("HealthGameHHS");
-        Console.WriteLine("Health Education PSA");
+        Console.WriteLine("Created and developed by D. Snell");
         Console.WriteLine();
-
-        // TODO: Add developer credits.
-        // TODO: Add educational sources.
-        // TODO: Add music attribution.
-        // TODO: Add support resources.
-
+        Console.WriteLine("AI development assistance:");
+        Console.WriteLine("ChatGPT by OpenAI");
+        Console.WriteLine();
+        Console.WriteLine("Background music:");
+        Console.WriteLine("Emotional Piano by triangelx");
+        Console.WriteLine("CC0 1.0 Universal");
+        Console.WriteLine();
+        Console.WriteLine("Audio technology: Raylib / Raylib-cs");
+        Console.WriteLine("Source code license: 0BSD");
+        Console.WriteLine();
+        Console.WriteLine("Created for educational purposes.");
+        Console.WriteLine();
+        Console.WriteLine("Need support?");
+        Console.WriteLine("SAMHSA: 1-800-662-4357");
+        Console.WriteLine("FindTreatment.gov");
+        Console.WriteLine();
         Divider();
     }
 
