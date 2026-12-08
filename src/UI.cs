@@ -271,6 +271,12 @@ public static class UI
         Console.WriteLine("Emotional Piano by triangelx");
         Console.WriteLine("CC0 1.0 Universal");
         Console.WriteLine();
+        Console.WriteLine("Application icon: Health Icons (CC0)");
+        Console.WriteLine("healthicons.org");
+        Console.WriteLine();
+        Console.WriteLine("UI sound effects: Kenney (CC0)");
+        Console.WriteLine("kenney.nl/assets/ui-audio");
+        Console.WriteLine();
         Console.WriteLine("Audio technology: Raylib / Raylib-cs");
         Console.WriteLine("Source code license: 0BSD");
         Console.WriteLine();
