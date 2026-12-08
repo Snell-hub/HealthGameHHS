@@ -1,7 +1,11 @@
+/// <summary>
+/// Initializes the game
+/// </summary>
 public class Program
 {
     public static void Main(string[] args)
     {
-        Console.WriteLine("HealthGameHHS");
+        Game game = new Game();
+        game.Start();
     }
 }

@@ -1,5 +1,5 @@
 /// <summary>
-/// Description of what this class does.
+/// Checks eligability for endings
 /// </summary>
 public class Ending
 {

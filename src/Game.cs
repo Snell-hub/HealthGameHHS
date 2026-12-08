@@ -1,37 +1,113 @@
 /// <summary>
-/// Description of what this class does.
+/// Orchestrates the game
 /// </summary>
+using System;
+using System.Collections.Generic;
+
 public class Game
 {
-    // Fields
-    private int exampleField;
+    private readonly Player player;
+    private readonly List<Scenario> scenarios;
+    private readonly List<SpecialScenario> specialScenarios;
+    private readonly List<Ending> endings;
 
-    // Properties
-    public int ExampleProperty { get; set; }
-
-    // Constructor
-    public ClassName(int value)
+    public Game()
     {
-        exampleField = value;
-    }
+        UI.ShowTitle();
 
-    // Public methods
+        player = new Player(UI.GetName());
+
+        scenarios = ScenarioLibrary.GetMainScenarios();
+        specialScenarios = ScenarioLibrary.GetSpecialScenarios();
+        endings = ScenarioLibrary.GetEndings();
+    }
 
     /// <summary>
-    /// Description of what this method does.
+    /// Runs the main game.
     /// </summary>
-    /// <param name="value">Description of parameter.</param>
-    /// <returns>Description of returned value.</returns>
-    public int ExampleMethod(int value)
+    public void Start()
     {
-        // Write method logic here.
+        foreach (Scenario scenario in scenarios)
+        {
+            RunScenario(scenario);
+            CheckSpecialEvents();
+        }
 
-        return value;
+        DetermineEnding();
+
+        UI.WaitForContinue();
+        UI.ShowCredits();
+        UI.WaitForContinue();
     }
 
-    // Private methods
-    private void ExampleHelper()
+    /// <summary>
+    /// Runs an individual scenario and applies the selected choice.
+    /// </summary>
+    private void RunScenario(Scenario scenario)
     {
-        // Write helper logic here.
+        Console.Clear();
+
+        UI.ShowStats(player);
+        UI.ShowScenario(scenario);
+        UI.ShowChoices(scenario, player);
+
+        while (true)
+        {
+            int selection = UI.GetInput();
+
+            if (selection < 1 || selection > scenario.Choices.Count)
+            {
+                UI.ShowError("Invalid selection.");
+                continue;
+            }
+
+            Choice choice = scenario.Choices[selection - 1];
+
+            if (!choice.IsAvailable(player))
+            {
+                UI.ShowError("This choice is unavailable.");
+                continue;
+            }
+
+            choice.Apply(player);
+
+            UI.ShowOutcome(choice);
+            UI.ShowStats(player);
+            UI.WaitForContinue();
+
+            break;
+        }
+    }
+
+    /// <summary>
+    /// Checks whether any special events should occur.
+    /// </summary>
+    private void CheckSpecialEvents()
+    {
+        foreach (SpecialScenario scenario in specialScenarios)
+        {
+            if (scenario.CanTrigger(player))
+            {
+                scenario.MarkTriggered();
+                RunScenario(scenario);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Selects the first eligible ending.
+    /// </summary>
+    private void DetermineEnding()
+    {
+        foreach (Ending ending in endings)
+        {
+            if (ending.IsEligible(player))
+            {
+                UI.ShowEnding(ending);
+                return;
+            }
+        }
+
+        UI.ShowError("No eligible ending was found.");
     }
 }

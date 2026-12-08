@@ -1,7 +1,291 @@
 /// <summary>
-/// TODO: Describe method.
+/// The entire user interface
 /// </summary>
-public static void UI()
+
+using System;
+
+public static class UI
 {
-    // TODO: Implement method.
+    private const int Width = 60;
+
+    /// <summary>
+    /// Displays a horizontal divider.
+    /// </summary>
+    private static void Divider()
+    {
+        Console.ForegroundColor = ConsoleColor.DarkGray;
+        Console.WriteLine(new string('=', Width));
+        Console.ResetColor();
+    }
+
+    /// <summary>
+    /// Displays colored text.
+    /// </summary>
+    private static void WriteColored(string text, ConsoleColor color)
+    {
+        Console.ForegroundColor = color;
+        Console.WriteLine(text);
+        Console.ResetColor();
+    }
+
+    /// <summary>
+    /// Displays the game title.
+    /// </summary>
+    public static void ShowTitle()
+    {
+        Console.Clear();
+
+        Divider();
+        WriteColored("                    Health Game HHS", ConsoleColor.Cyan);
+        Divider();
+
+        Console.WriteLine();
+        Console.WriteLine("Your choices lead to your future.");
+        Console.WriteLine("Every decision cam have big consequences.");
+        Console.WriteLine();
+    }
+
+    /// <summary>
+    /// Receives the player's name.
+    /// </summary>
+    public static string GetName()
+    {
+        while (true)
+        {
+            Console.Write("Enter your name: ");
+            string name = Console.ReadLine() ?? "";
+
+            if (!string.IsNullOrWhiteSpace(name))
+            {
+                return name.Trim();
+            }
+
+            WriteColored("Please enter a valid name.", ConsoleColor.Red);
+        }
+    }
+
+    /// <summary>
+    /// Displays a graphical statistics bar.
+    /// </summary>
+    private static void ShowBar(
+        string label,
+        double value,
+        double maximum,
+        ConsoleColor color,
+        string displayValue)
+    {
+        const int barWidth = 20;
+
+        int filled = (int)Math.Round(value / maximum * barWidth);
+        filled = Math.Clamp(filled, 0, barWidth);
+
+        Console.Write($"{label,-18} [");
+
+        Console.ForegroundColor = color;
+        Console.Write(new string('#', filled));
+
+        Console.ForegroundColor = ConsoleColor.DarkGray;
+        Console.Write(new string('-', barWidth - filled));
+
+        Console.ResetColor();
+        Console.WriteLine($"] {displayValue}");
+    }
+
+    /// <summary>
+    /// Displays the player's current statistics.
+    /// </summary>
+    public static void ShowStats(Player player)
+    {
+        Divider();
+
+        WriteColored($"PLAYER: {player.Name}", ConsoleColor.Cyan);
+        Console.WriteLine();
+
+        ShowBar("Focus", player.Focus, 100,
+            ConsoleColor.Cyan, $"{player.Focus}/100");
+
+        ShowBar("GPA", player.GPA, 4,
+            ConsoleColor.Green, $"{player.GPA:F2}/4.00");
+
+        ShowBar("Job Performance", player.JobPerformance, 100,
+            ConsoleColor.Green, $"{player.JobPerformance}/100");
+
+        ShowBar("Dependence", player.Dependence, 100,
+            ConsoleColor.Red, $"{player.Dependence}/100");
+
+        Divider();
+    }
+
+    /// <summary>
+    /// Displays a scenario.
+    /// </summary>
+    public static void ShowScenario(Scenario scenario)
+    {
+        Console.WriteLine();
+
+        WriteColored(
+            scenario.Title.ToUpper(),
+            ConsoleColor.Yellow
+        );
+
+        Console.WriteLine();
+        Console.WriteLine(scenario.Description);
+        Console.WriteLine();
+    }
+
+    /// <summary>
+    /// Displays choices and their availability.
+    /// </summary>
+    public static void ShowChoices(Scenario scenario, Player player)
+    {
+        for (int i = 0; i < scenario.Choices.Count; i++)
+        {
+            Choice choice = scenario.Choices[i];
+
+            if (!choice.IsAvailable(player))
+            {
+                WriteColored(
+                    $"[{i + 1}] {choice.Description} (LOCKED)",
+                    ConsoleColor.DarkGray
+                );
+            }
+            else
+            {
+                WriteColored(
+                    $"[{i + 1}] {choice.Description}",
+                    ConsoleColor.White
+                );
+            }
+        }
+
+        Console.WriteLine();
+    }
+
+    /// <summary>
+    /// Receives a numerical selection.
+    /// </summary>
+    public static int GetInput()
+    {
+        while (true)
+        {
+            Console.Write("Select an option: ");
+
+            if (int.TryParse(Console.ReadLine(), out int selection))
+            {
+                return selection;
+            }
+
+            ShowError("Please enter a number.");
+        }
+    }
+
+    /// <summary>
+    /// Displays an error message.
+    /// </summary>
+    public static void ShowError(string message)
+    {
+        WriteColored(message, ConsoleColor.Red);
+    }
+
+    /// <summary>
+    /// Displays the outcome of a selected choice.
+    /// </summary>
+    public static void ShowOutcome(Choice choice)
+    {
+        Console.WriteLine();
+        Divider();
+
+        WriteColored("OUTCOME", ConsoleColor.Yellow);
+
+        Console.WriteLine();
+        Console.WriteLine(choice.Outcome);
+        Console.WriteLine();
+
+        Divider();
+    }
+
+    /// <summary>
+    /// Displays an educational fact.
+    /// </summary>
+    public static void ShowFact(string fact)
+    {
+        Console.WriteLine();
+        Divider();
+
+        WriteColored("DID YOU KNOW?", ConsoleColor.Cyan);
+
+        Console.WriteLine();
+        Console.WriteLine(fact);
+        Console.WriteLine();
+
+        Divider();
+    }
+
+    /// <summary>
+    /// Displays the player's ending.
+    /// </summary>
+    public static void ShowEnding(Ending ending)
+    {
+        Console.Clear();
+
+        Divider();
+        WriteColored("YOUR FUTURE", ConsoleColor.Cyan);
+        Divider();
+
+        Console.WriteLine();
+
+        WriteColored(ending.Title, ConsoleColor.Yellow);
+
+        Console.WriteLine();
+        Console.WriteLine(ending.Description);
+        Console.WriteLine();
+
+        Divider();
+
+        WriteColored(
+            "Don't let drugs decide your future.",
+            ConsoleColor.Cyan
+        );
+
+        Console.WriteLine();
+    }
+
+    /// <summary>
+    /// Displays credits and educational resources.
+    /// </summary>
+    public static void ShowCredits()
+    {
+        Console.Clear();
+
+        Divider();
+        WriteColored("CREDITS", ConsoleColor.Cyan);
+        Divider();
+
+        Console.WriteLine();
+        Console.WriteLine("HealthGameHHS");
+        Console.WriteLine("Health Education PSA");
+        Console.WriteLine();
+
+        // TODO: Add developer credits.
+        // TODO: Add educational sources.
+        // TODO: Add music attribution.
+        // TODO: Add support resources.
+
+        Divider();
+    }
+
+    /// <summary>
+    /// Waits for the player to continue.
+    /// </summary>
+    public static void WaitForContinue()
+    {
+        Console.WriteLine();
+
+        Console.ForegroundColor = ConsoleColor.DarkGray;
+        Console.Write("Press any key to continue...");
+        Console.ResetColor();
+
+        Console.ReadKey(true);
+        Console.WriteLine();
+    }
 }

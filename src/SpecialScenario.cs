@@ -1,3 +1,6 @@
+/// <summary>
+/// Special scenerio stuff, checks if it can display
+/// </summary>
 public class SpecialScenario : Scenario
 {
 // Trigger requirements
