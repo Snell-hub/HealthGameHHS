@@ -8,7 +8,6 @@ public class Player
     public byte Focus { get; private set; }
     public float GPA { get; private set; }
     public byte JobPerformance { get; private set; }
-    public byte Stress { get; private set; }
     public byte Dependence { get; private set; }
     
     // Constructor, sets name and default starting stats
@@ -50,7 +49,7 @@ public class Player
     /// <returns>Does not return anything</returns>
     public void ModifyJobPerformance(int amount)
 	{
-		Focus = (byte)(Math.Clamp(JobPerformance + amount, 0, 100));
+		JobPerformance = (byte)(Math.Clamp(JobPerformance + amount, 0, 100));
 	}
 	
     /// <summary>
@@ -60,7 +59,7 @@ public class Player
     /// <returns>Does not return anything</returns>
     public void ModifyDependence(int amount)
 	{
-		Focus = (byte)(Math.Clamp(Dependence + amount, 0, 100));
+		Dependence = (byte)(Math.Clamp(Dependence + amount, 0, 100));
 	}
 	
     /// <summary>
