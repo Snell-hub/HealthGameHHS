@@ -14,4 +14,4 @@ Source: https://nullrights.com/track/sf1898j960
 CC0 1.0 Universal:
 https://creativecommons.org/publicdomain/zero/1.0/
 
-The project's original source code is separately licensed under the Zero-Clause BSD License (0BSD).
+The project's original source code is separately licensed under The Unlicense (Unlicense).
