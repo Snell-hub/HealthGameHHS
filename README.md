@@ -17,9 +17,34 @@ Player statistics influence available choices, conditional events, and eventual 
 
 The game emphasizes the consequences of substance misuse while highlighting the importance of seeking support and recovery.
 
-## Educational References 
-WIP
+## Educational References
 
+The educational facts presented throughout the game
+are based on the following sources:
+
+1. Bugbee, B. A., Beck, K. H., Fryer, C. S., & Arria, A. M. (2019).
+   [Substance Use, Academic Performance, and Academic Engagement Among High School Seniors](https://doi.org/10.1111/josh.12723).
+   *Journal of School Health, 89*(2), 145–156.
+
+2. National Safety Council.
+   [Substance Use](https://www.nsc.org/workplace/workplace-wellbeing-hub/risk-based-education-resources/substance-use).
+
+3. U.S. Drug Enforcement Administration.
+   [How Does Drug Use Affect Your High School Grades?](https://www.justthinktwice.gov/how-does-drug-use-affect-your-high-school-grades).
+   *Just Think Twice*.
+
+4. Sugue, M. (2024).
+   [The Relationship Between Substance Abuse and Academic Performance](https://www.addictiongroup.org/resources/academic-performance-statistics/).
+   *Addiction Group*.
+
+### Educational Disclaimer
+
+Although the educational facts are based on published
+research and educational resources, the game's statistics,
+scenarios, consequences, and dependence mechanics are
+fictional and simplified for educational purposes.
+They are not intended to provide medical advice or
+predict individual outcomes.
 ## Technical Details
 
 | Component | Specification |
@@ -36,6 +61,8 @@ WIP
 
 - .NET 10 SDK
 - Git
+- Windows or Linux
+- Compatible audio device (optional)
 
 ### Compilation
 
@@ -43,13 +70,26 @@ WIP
 git clone https://github.com/Snell-hub/HealthGameHHS.git
 cd HealthGameHHS/src
 dotnet restore
-dotnet build
-dotnet run
+dotnet build -c Release
 ```
 
-## Development Status
+### Running
 
-Currently under development.
+```sh
+dotnet run -c Release
+```
+
+To run without audio:
+
+```sh
+dotnet run -c Release -- --mute
+```
+
+To display help:
+
+```sh
+dotnet run -c Release -- --help
+```
 
 ## Credits
 

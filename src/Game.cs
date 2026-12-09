@@ -49,7 +49,7 @@ public class Game
             switch (scenarioNumber)
             {
                 case 1:
-                    UI.ShowFact("TODO: Fact 1");
+                    UI.ShowFact("surveys indicate that heavy-drinking students in college are anywhere from 10% to 20% less likely to maintain top-tier grades than those who don't drink or drink minimally.");
                     Audio.PlayVoice("fact1.ogg");
                     UI.WaitForContinue();
                     Audio.StopVoice();
@@ -59,12 +59,12 @@ public class Game
                     // Randomly selects between facts 2 and 4
                     if (Random.Shared.Next(2) == 0)
                     {
-                        UI.ShowFact("TODO: Fact 2");
+                        UI.ShowFact("A study of 9,578 high school seniors found that students who used substances in the past year had 74% higher odds of receiving low grades.");
                         Audio.PlayVoice("fact2.ogg");
                     }
                     else
                     {
-                        UI.ShowFact("TODO: Fact 4");
+                        UI.ShowFact("Workers with substance use disorders miss approximately 25 days of work annually, compared to 15 days for the average worker.");
                         Audio.PlayVoice("fact4.ogg");
                     }
 
@@ -75,7 +75,7 @@ public class Game
                     break;
 
                 case 5:
-                    UI.ShowFact("TODO: Fact 3");
+                    UI.ShowFact("When you use drugs, it interferes with the normal traffic patterns that the neurotransmitters, chemical messengers inside the brain, use.");
                     Audio.PlayVoice("fact3.ogg");
                     UI.WaitForContinue();
                     Audio.StopVoice();
@@ -105,6 +105,15 @@ public class Game
 
         UI.ShowStats(player);
         UI.ShowScenario(scenario);
+
+        if (scenario is SpecialScenario special)
+        {
+            Audio.PlayVoice($"special{specialScenarios.IndexOf(special) + 1}.ogg");
+        }
+        else
+        {
+            Audio.PlayVoice($"scenario{scenarios.IndexOf(scenario) + 1}.ogg");
+        }
         UI.ShowChoices(scenario, player);
 
         // Repeats until the player makes a valid choice
