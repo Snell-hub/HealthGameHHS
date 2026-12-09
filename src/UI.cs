@@ -278,7 +278,7 @@ public static class UI
         Console.WriteLine("kenney.nl/assets/ui-audio");
         Console.WriteLine();
         Console.WriteLine("Audio technology: Raylib / Raylib-cs");
-        Console.WriteLine("Source code license: 0BSD");
+        Console.WriteLine("Source code license: The Unlicense ");
         Console.WriteLine();
         Console.WriteLine("Created for educational purposes.");
         Console.WriteLine();
