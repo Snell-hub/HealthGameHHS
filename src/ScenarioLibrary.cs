@@ -31,7 +31,7 @@ public static class ScenarioLibrary
     {
         return new List<Ending>
         {
-            new Ending("Ending 1: Bright Future.", "Congratulations! Your choices paid off!, You live a long and happy life. You are very sucessful." 3.6f, 80, 85, 10),
+            new Ending("Ending 1: Bright Future.", "Congratulations! Your choices paid off!, You live a long and happy life. You are very sucessful.", 3.6f, 80, 85, 10),
             new Ending("Ending 2: On the Right Track", "You kept your grades in a safe range, didnt get fired, and didnt get addicted. Continue making healthy decisions and reach out for support when you need it.", 2.6f, 60, 60, 25),
             new Ending("Ending 3: Rebuilding Your Future", "Some opportunities have become harder to reach, but your future is still yours. Seeking support today can make a difference tomorrow..", 1.6f, 35, 35, 65),
             new Ending("Ending 4: A Difficult Road", "You have a difficult life ahread. Substance misuse has affected your education and employment. But your story isn't over. Recovery is possible. Reach out to a trusted adult, or healthcare professional.", 0.0f, 0, 0, 100)
