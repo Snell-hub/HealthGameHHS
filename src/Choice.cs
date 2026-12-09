@@ -77,16 +77,30 @@ public Choice(
 		}
     }
 
-    /// <summary>
-    /// Applies changes to player stats
-    /// </summary>
-    /// <param name="player">player.</param>
-    public void Apply(Player player)
+/// <summary>
+/// Applies the consequences of the selected choice to the player
+/// </summary>
+/// <param name="player">The player whose stats will be changed.</param>
+/// <returns>Does not return anything</returns>
+public void Apply(Player player)
+{
+    float multiplier = 1.0f;
+
+    if (IsDrugRelated)
     {
-		player.ModifyGPA((float)GPAChange);
-		player.ModifyFocus(FocusChange); 
-		player.ModifyJobPerformance(JobPerformanceChange);
-		player.ModifyDependence(DependenceChange);
-	}
+        multiplier += Math.Min(4, player.Dependence / 20) * 0.25f;
+    }
+
+    player.ModifyFocus((int)Math.Round(
+        FocusChange < 0 ? FocusChange * multiplier : FocusChange));
+
+    player.ModifyGPA(
+        GPAChange < 0 ? GPAChange * multiplier : GPAChange);
+
+    player.ModifyJobPerformance((int)Math.Round(
+        JobPerformanceChange < 0 ? JobPerformanceChange * multiplier : JobPerformanceChange));
+
+    player.ModifyDependence(DependenceChange);
+}
 
 }

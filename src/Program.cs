@@ -1,3 +1,6 @@
+/// <summary>
+/// This class starts the gane
+/// </summary>
 using System;
 
 public class Program
