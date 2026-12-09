@@ -30,7 +30,7 @@ WIP
 | Interface | Console (CLI) |
 | Architecture | x86-64 |
 | Target platforms | Windows, Linux |
-| License | 0BSD |
+| License | The Unlicense |
 
 ### Requirements
 
@@ -66,7 +66,7 @@ Additional asset licensing information is available in
 ## License
 
 The original source code is licensed under the
-[Zero-Clause BSD License (0BSD)](LICENSE).
+The Unlicense.
 
 Third-party assets and dependencies retain their respective licenses.
 
@@ -81,7 +81,7 @@ represent clinical measurements or individual predictions.
 - SAMHSA National Helpline: 1-800-662-4357
 - [FindTreatment.gov](https://findtreatment.gov)
 
-![License](https://img.shields.io/badge/license-0BSD-blue)
+![License](https://img.shields.io/badge/license-Unlicense-blue)
 ![Language](https://img.shields.io/badge/language-C%23-512BD4)
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)
 ![Status](https://img.shields.io/badge/status-in_development-orange)
