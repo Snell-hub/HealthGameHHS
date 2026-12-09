@@ -23,4 +23,8 @@
   <ItemGroup>
     <EmbeddedResource Include="assets/voice/*.ogg" />
   </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="assets/blocked_names.txt" />
+  </ItemGroup>
 </Project>

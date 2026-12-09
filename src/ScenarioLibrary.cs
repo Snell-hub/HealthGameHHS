@@ -28,9 +28,9 @@ public static class ScenarioLibrary
     {
         return new List<Ending>
         {
-            new Ending("TODO", "TODO", 3.7f, 80, 85, 10),
-            new Ending("TODO", "TODO", 3.0f, 60, 60, 25),
-            new Ending("TODO", "TODO", 2.0f, 30, 30, 60),
+            new Ending("Congratulations! Your choices paid off!", "You live a long and happy life. You are very sucessful.", 3.6f, 80, 85, 10),
+            new Ending("TODO", "TODO", 2.6f, 60, 60, 25),
+            new Ending("TODO", "TODO", 1.2f, 30, 30, 60),
             new Ending("TODO", "TODO", 0.0f, 0, 0, 100)
         };
     }
@@ -42,7 +42,48 @@ public static class ScenarioLibrary
         return new Scenario(
             "TODO: Title",
             "TODO: Description",
-            CreatePlaceholderChoices()
+            new List<Choice>
+            {
+                new Choice(
+                    "TODO: Good choice 1",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Good, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Good choice 2",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Good, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Drug-related bad choice",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Bad, true,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Bad choice 2",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Bad, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Support choice",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Support, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                )
+            }
         );
     }
 
@@ -51,7 +92,48 @@ public static class ScenarioLibrary
         return new Scenario(
             "TODO: Title",
             "TODO: Description",
-            CreatePlaceholderChoices()
+            new List<Choice>
+            {
+                new Choice(
+                    "TODO: Good choice 1",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Good, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Good choice 2",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Good, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Drug-related bad choice",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Bad, true,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Bad choice 2",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Bad, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Support choice",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Support, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                )
+            }
         );
     }
 
@@ -60,7 +142,48 @@ public static class ScenarioLibrary
         return new Scenario(
             "TODO: Title",
             "TODO: Description",
-            CreatePlaceholderChoices()
+            new List<Choice>
+            {
+                new Choice(
+                    "TODO: Good choice 1",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Good, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Good choice 2",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Good, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Drug-related bad choice",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Bad, true,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Bad choice 2",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Bad, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Support choice",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Support, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                )
+            }
         );
     }
 
@@ -69,7 +192,48 @@ public static class ScenarioLibrary
         return new Scenario(
             "TODO: Title",
             "TODO: Description",
-            CreatePlaceholderChoices()
+            new List<Choice>
+            {
+                new Choice(
+                    "TODO: Good choice 1",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Good, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Good choice 2",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Good, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Drug-related bad choice",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Bad, true,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Bad choice 2",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Bad, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Support choice",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Support, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                )
+            }
         );
     }
 
@@ -78,7 +242,48 @@ public static class ScenarioLibrary
         return new Scenario(
             "TODO: Title",
             "TODO: Description",
-            CreatePlaceholderChoices()
+            new List<Choice>
+            {
+                new Choice(
+                    "TODO: Good choice 1",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Good, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Good choice 2",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Good, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Drug-related bad choice",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Bad, true,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Bad choice 2",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Bad, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Support choice",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Support, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                )
+            }
         );
     }
 
@@ -89,7 +294,48 @@ public static class ScenarioLibrary
         return new SpecialScenario(
             "TODO: Title",
             "TODO: Description",
-            CreatePlaceholderChoices(),
+            new List<Choice>
+            {
+                new Choice(
+                    "TODO: Good choice 1",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Good, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Good choice 2",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Good, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Drug-related bad choice",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Bad, true,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Bad choice 2",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Bad, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Support choice",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Support, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                )
+            },
             0.0f, 2.0f,
             0, 100,
             0, 100,
@@ -102,59 +348,52 @@ public static class ScenarioLibrary
         return new SpecialScenario(
             "TODO: Title",
             "TODO: Description",
-            CreatePlaceholderChoices(),
+            new List<Choice>
+            {
+                new Choice(
+                    "TODO: Good choice 1",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Good, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Good choice 2",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Good, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Drug-related bad choice",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Bad, true,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Bad choice 2",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Bad, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                ),
+    
+                new Choice(
+                    "TODO: Support choice",
+                    "TODO: Outcome",
+                    Choice.ChoiceType.Support, false,
+                    0, 0.0f, 0, 100,
+                    0, 0.0f, 0, 0
+                )
+            },
             0.0f, 4.0f,
             0, 100,
             0, 100,
             50, 100
         );
-    }
-
-    // TEMPORARY CHOICE TEMPLATE
-
-    private static List<Choice> CreatePlaceholderChoices()
-    {
-        return new List<Choice>
-        {
-            new Choice(
-                "TODO: Good choice 1",
-                "TODO: Outcome",
-                Choice.ChoiceType.Good, false,
-                0, 0.0f, 0, 100,
-                0, 0.0f, 0, 0
-            ),
-
-            new Choice(
-                "TODO: Good choice 2",
-                "TODO: Outcome",
-                Choice.ChoiceType.Good, false,
-                0, 0.0f, 0, 100,
-                0, 0.0f, 0, 0
-            ),
-
-            new Choice(
-                "TODO: Drug-related bad choice",
-                "TODO: Outcome",
-                Choice.ChoiceType.Bad, true,
-                0, 0.0f, 0, 100,
-                0, 0.0f, 0, 0
-            ),
-
-            new Choice(
-                "TODO: Bad choice 2",
-                "TODO: Outcome",
-                Choice.ChoiceType.Bad, false,
-                0, 0.0f, 0, 100,
-                0, 0.0f, 0, 0
-            ),
-
-            new Choice(
-                "TODO: Support choice",
-                "TODO: Outcome",
-                Choice.ChoiceType.Support, false,
-                0, 0.0f, 0, 100,
-                0, 0.0f, 0, 0
-            )
-        };
     }
 }

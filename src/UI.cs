@@ -36,12 +36,12 @@ public static class UI
         Console.Clear();
 
         Divider();
-        WriteColored("                    Health Game HHS", ConsoleColor.Cyan);
+        WriteColored("                    Health Game Hall High School", ConsoleColor.Cyan);
         Divider();
 
         Console.WriteLine();
         Console.WriteLine("Your choices lead to your future.");
-        Console.WriteLine("Every decision cam have big consequences.");
+        Console.WriteLine("Every decision can have huge consequences.");
         Console.WriteLine();
     }
 
@@ -53,14 +53,22 @@ public static class UI
         while (true)
         {
             Console.Write("Enter your name: ");
-            string name = Console.ReadLine() ?? "";
 
-            if (!string.IsNullOrWhiteSpace(name))
+            string name = (Console.ReadLine() ?? "").Trim();
+
+            if (string.IsNullOrWhiteSpace(name))
             {
-                return name.Trim();
+                ShowError("Please enter a name.");
+                continue;
             }
 
-            WriteColored("Please enter a valid name.", ConsoleColor.Red);
+            if (NameFilter.IsBlocked(name))
+            {
+                ShowError("This name is not permitted.");
+                continue;
+            }
+
+            return name;
         }
     }
 
@@ -258,7 +266,7 @@ public static class UI
         Console.Clear();
 
         Divider();
-        WriteColored("HEALTH GAME HHS - CREDITS", ConsoleColor.Cyan);
+        WriteColored("HEALTH GAME - CREDITS", ConsoleColor.Cyan);
         Divider();
 
         Console.WriteLine();

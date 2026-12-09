@@ -63,3 +63,5 @@ nunit-*.xml
 # Accidental Geany configuration directories
 /src/51/
 /src/55/
+
+/release/
