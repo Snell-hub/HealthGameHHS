@@ -123,4 +123,4 @@ represent clinical measurements or individual predictions.
 
 ![License](https://img.shields.io/badge/license-Unlicense-blue)
 ![Language](https://img.shields.io/badge/language-C%23-512BD4)
-![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)
+![.NET](https://img.shields.io/badge/.NET-11.0-512BD4)
