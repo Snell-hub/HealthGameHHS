@@ -13,10 +13,6 @@
 	<Description>Educational substance abuse prevention game.</Description>
 	<AssemblyTitle>HealthGameHHS</AssemblyTitle>
 	<Copyright>Public domain - Unlicense</Copyright>
-	<Version>1.0.2</Version>
-	<FileVersion>1.0.2.0</FileVersion>
-	<AssemblyVersion>1.0.2.0</AssemblyVersion>
-	<InformationalVersion>1.0.2</InformationalVersion>
 	<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 	<PackageLicenseExpression>Unlicense</PackageLicenseExpression>
 <NeutralLanguage>en-US</NeutralLanguage>
