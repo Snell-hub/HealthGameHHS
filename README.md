@@ -50,7 +50,7 @@ predict individual outcomes.
 | Component | Specification |
 |-----------|---------------|
 | Language | C# |
-| Framework | .NET 10 |
+| Framework | .NET 11 |
 | Audio | Raylib-cs |
 | Interface | Console (CLI) |
 | Architecture | x86-64 |
@@ -59,7 +59,7 @@ predict individual outcomes.
 
 ### Requirements
 
-- .NET 10 SDK
+- .NET 11 SDK
 - Git
 - Windows or Linux
 - Compatible audio device (optional)
