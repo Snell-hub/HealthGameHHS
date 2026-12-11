@@ -272,8 +272,8 @@ public static class ScenarioLibrary
                 ),
     
                 new Choice(
-                    "TODO: Bad choice 2",
-                    "TODO: Outcome",
+                    "Don't show up",
+                    "You miss the oppertunity.",
                     Choice.ChoiceType.Bad, false,
                     0, 0.0f, 0, 100,
                     -10, -0.10f, -10, 0
